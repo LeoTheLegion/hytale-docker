@@ -1,0 +1,24 @@
+# Hytale server artifacts (large files)
+server-artifacts/
+*.jar
+*.aot
+*.zip
+
+# OAuth2 credentials (sensitive)
+.hytale-downloader-credentials.json
+
+# Runtime data
+universe/
+.cache/
+logs/
+.downloader/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

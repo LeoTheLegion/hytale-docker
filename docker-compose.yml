@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  hytale-server:
+    build: .
+    container_name: hytale-server
+    restart: unless-stopped
+
+    # Port mapping - game clients connect here (Hytale uses UDP port 5520)
+    ports:
+      - "5520:5520/udp"
+
+    # Volume mounts for persistent data
+    volumes:
+      - ./universe:/opt/hytale/universe
+      - ./.cache:/opt/hytale/.cache
+      - ./logs:/opt/hytale/logs
+
+    # Environment variables for server configuration
+    environment:
+      # Memory allocation (adjust based on available RAM)
+      MEMORY: "4G"
+      # Optional: auto-trigger /auth login device on startup
+      AUTH_AUTO: "true"
+
+    # Resource limits - prevents server from consuming entire host
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'          # Max 2 CPU cores
+          memory: 4G           # Max 4GB RAM
+        reservations:
+          cpus: '1.5'
+          memory: 3G
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "3"
+
+    # Networks
+    networks:
+      - hytale-network
+
+networks:
+  hytale-network:
+    driver: bridge
